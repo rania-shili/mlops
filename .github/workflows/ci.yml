@@ -1,0 +1,29 @@
+
+# Nom affiché dans l'onglet Actions de GitHub
+name: CI churn
+
+# Déclenchement du workflow
+# À chaque push sur develop ou sur une branche tp*
+# Et à chaque pull request vers develop
+on:
+  push:
+    branches: ["develop", "tp*"]
+
+  pull_request:
+    branches: ["develop"]
+
+jobs:
+  # ----- Job 1 : entraîner le modèle et lancer les tests -----
+  tests:
+    # Machine Linux fournie par GitHub
+    runs-on: ubuntu-latest
+
+    steps:
+      # Récupérer le code du dépôt sur le runner
+      - uses: actions/checkout@v4
+
+      # Installer Python 3.11 et mettre pip en cache
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
