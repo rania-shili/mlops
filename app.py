@@ -41,7 +41,7 @@ class Client(BaseModel):
 # ===== 6. Vérifier l'état de l'API =====
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    return {"status": "oko"}
 
 # ===== 7. Prédiction Churn =====
 @app.post("/predict")
